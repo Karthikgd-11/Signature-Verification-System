@@ -1,86 +1,69 @@
-        ## AI-Based Signature Verification and Forgery Detection (Python)
+# Signature Verification Using CNN
 
-This project provides a complete, Python-based system to register users with a genuine signature and verify future signature attempts using computer vision. It uses Streamlit for a modern UI, OpenCV (ORB + SSIM) for image similarity, and SQLite for persistence.
+## 📌 Project Overview
 
-### Features
-- User registration with genuine signature upload
-- Signature verification with confidence score
-- Image preprocessing (grayscale, denoise, thresholding)
-- Feature-based comparison (ORB + BFMatcher) with SSIM blending and RANSAC gating
-- Forgery logging with timestamp and saved attempt image
-- Banking tab: account balance, signature-verified withdrawals, transaction history
-- Email alerts on blocked withdrawal attempts (optional SMTP)
-- Admin dashboard to browse users and logs (password-gated)
+Signature Verification using Convolutional Neural Networks (CNN) is a machine learning project that verifies handwritten signatures and identifies whether they are genuine or forged.
 
-### Tech Stack
-- UI: Streamlit
-- CV/Logic: OpenCV, NumPy, scikit-image
-- DB: SQLite (via `sqlite3`)
+The system analyzes signature images and uses deep learning techniques to classify signatures. It can be used in banking, document verification, and security applications.
 
-### Project Structure (modules)
-```
-app.py                 # Streamlit UI
-src/
-    __init__.py
-    config.py          # App constants (title, threshold, defaults)
-    auth.py            # Simple admin password gate
-    db.py              # SQLite helper for users + logs + accounts + transactions
-    preprocessing.py   # Image loading and preprocessing
-    verifier.py        # ORB + SSIM + RANSAC verification logic
-    prettify.py        # CSS and UI helpers
-    alerts.py          # SMTP email alerts
-.streamlit/
-    config.toml        # Theme
-```
+## 🎯 Objectives
 
-### Admin password
-- Default password: `admin`
-- To override, set environment variable before launching:
-```powershell
-$env:ADMIN_PASSWORD = "your-strong-password"
-python -m streamlit run app.py
-```
+- To develop an automated signature verification system.
+- To analyze handwritten signature images.
+- To identify genuine and forged signatures.
+- To improve the accuracy of signature authentication.
+- To reduce manual verification efforts.
 
-### SMTP (optional) for alerts
-Set these environment variables to enable email alerts when a withdrawal attempt is blocked:
-```powershell
-$env:SMTP_HOST = "smtp.example.com"
-$env:SMTP_PORT = "587"
-$env:SMTP_USER = "no-reply@example.com"
-$env:SMTP_PASS = "app-password-or-secret"
-$env:SMTP_FROM = "no-reply@example.com"
-```
+## 🛠️ Technologies Used
 
-### Setup
-1. Create and activate a virtual environment (recommended)
-```bash
-python -m venv .venv
-# Windows
-.\.venv\Scripts\activate
-# macOS/Linux
-source .venv/bin/activate
-```
+- Python
+- Convolutional Neural Network (CNN)
+- Deep Learning
+- Machine Learning
+- Image Processing
+- HTML
+- CSS
 
-2. Install dependencies
-```bash
-pip install -r requirements.txt
-```
+## ⚙️ Project Workflow
 
-3. Run the app
-```bash
-streamlit run app.py
-```
+1. Collect handwritten signature images.
+2. Preprocess the signature images.
+3. Prepare the dataset for training.
+4. Train the CNN model using signature images.
+5. Extract image features using the CNN.
+6. Classify signatures as genuine or forged.
+7. Display the verification result.
 
-### Usage
-- Register tab: Enter User ID (unique), Name, Email, and upload one genuine signature image.
-- Verify tab: Select the User ID and upload a new signature attempt. The app displays a confidence score and verdict.
-- Banking tab: View balance, attempt a withdrawal with signature verification; blocked attempts trigger email alerts (if SMTP configured).
-- Admin tab: Enter the admin password, then review users and verification logs.
+## 📂 Project Features
 
-### Notes
-- For best results, use clear, high-contrast signature images on a plain background.
-- Threshold defaults are tuned for common scanned/phone-captured signatures. You can tweak them in `src/config.py` and the UI sidebar (Strict mode recommended).
-- The system is modular; a Siamese neural network model can replace/augment the feature-based comparator.
+- Handwritten signature image analysis
+- CNN-based signature classification
+- Genuine and forged signature detection
+- Automated signature verification
+- User-friendly interface
 
-### License
-MIT
+## 💻 Applications
+
+- Banking and financial institutions
+- Document authentication
+- Digital security systems
+- Identity verification
+- Legal document verification
+
+## 🚀 Future Enhancements
+
+- Improve model accuracy using a larger dataset.
+- Develop a real-time signature verification system.
+- Integrate the system with banking applications.
+- Add support for multiple signature formats.
+- Deploy the application as a web-based service.
+
+## 👨‍💻 Project Description
+
+This project demonstrates the application of deep learning in handwritten signature verification. A Convolutional Neural Network is used to analyze signature images and classify them as genuine or forged.
+
+The system provides an automated approach to signature authentication and can help reduce the risk of signature forgery.
+
+## 📌 Conclusion
+
+The Signature Verification using CNN project provides a deep learning-based approach to handwritten signature authentication. It demonstrates how image processing and CNN techniques can be used to identify genuine and forged signatures.
